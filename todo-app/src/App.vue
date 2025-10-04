@@ -1,11 +1,23 @@
-<script setup></script>
+<script>
+import ToDoItem from './components/ToDoItem.vue';
+
+export default {
+  name: "App",
+  components: {
+    ToDoItem,
+  },
+};
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <div id="app">
+    <h1>To-Do List</h1>
+    <ul>
+      <li>
+        <to-do-item label="To do list" :done="true"></to-do-item>
+      </li>
+    </ul>
+  </div>
 </template>
 
 <style scoped></style>
