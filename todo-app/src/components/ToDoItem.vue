@@ -10,7 +10,7 @@ export default {
   props: {
     label:
     {
-      required: 'true',
+      required: true,
       type: String,
     },
     done:
@@ -18,11 +18,15 @@ export default {
       default: false,
       type: Boolean,
     },
+    id:
+    {
+      required: true,
+      type: String,
+    }
   },
   data(){
     return {
       isDone: this.done,
-      id: `todo-${crypto.randomUUID()}`,
     };
   },          
 }
