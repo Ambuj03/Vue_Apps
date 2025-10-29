@@ -1,12 +1,14 @@
 <script>
 import ToDoItem from "./components/ToDoItem.vue";
 import ToDoForm from './components/ToDoForm.vue';
+import ToDoItemEditForm from "./components/ToDoItemEditForm.vue";
 
 export default {
   name: "app",
   components: {
     ToDoItem,
     ToDoForm,
+    ToDoItemEditForm,
   },
   data() {
     return {
@@ -33,8 +35,20 @@ export default {
         label: toDoLabel,
         done: false,
       });
+    },
+    task_value_increment(toDoId){
+      const todoupdate = this.ToDoItems.find((item) => item.id === toDoId);
+      todoupdate.done = !todoupdate.done;
     }
-  }
+  },
+  computed: {
+    listSummary() {
+      const numberFinishedItems = this.ToDoItems.filter(
+        (item) => item.done,
+      ).length;
+      return `${numberFinishedItems} out of ${this.ToDoItems.length} items completed`;
+    },
+  },
 };
 </script>
 
@@ -42,9 +56,10 @@ export default {
   <div id="app">
     <h1>To-Do List</h1>
     <to-do-form @todo-added="addToDo"></to-do-form>
-    <ul class="stack-large">
+    <h2 id="list-summary">{{listSummary}}</h2>
+    <ul aria-labelledby="list-summary" class="stack-large">
       <li v-for="item in ToDoItems" :key="item.id">
-        <to-do-item :id="item.id" :label="item.label" :done="item.done"></to-do-item>
+        <to-do-item :id="item.id" :label="item.label" :done="item.done" @checkbox-changed="task_value_increment(item.id)"></to-do-item>
       </li>
     </ul>
   </div>

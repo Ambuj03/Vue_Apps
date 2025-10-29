@@ -1,8 +1,20 @@
 <template>
-  <div class="custom-checkbox">
-    <input type="checkbox" :id="id" :checked="isDone" class="checkbox" />
-    <label :for="id" class="checkbox-label">{{label}}</label>
-  </div>
+  <!-- <div class="stack-small" v-if="!isEditing"> -->
+    <div class="custom-checkbox" v-if="!isEditing">
+      <input type="checkbox" :id="id" :checked="isDone" class="checkbox" @change="$emit('checkbox-changed')" />
+      <label :for="id" class="checkbox-label">{{ label }}</label>
+    </div>
+    <to-do-item-edit-form v-else :id="id" :label="label"></to-do-item-edit-form>  
+    <div class="btn-group">
+      <button type="button" class="btn" @click="toggleToItemEditForm">
+        Edit <span class="visually-hidden">{{ label }}</span>
+      </button>
+      <button type="button" class="btn btn__danger" @click="deleteToDo">
+        Delete <span class="visually-hidden">{{ label }}</span>
+      </button>
+    </div>
+  <!-- </div> -->
+  <!-- <to-do-item-edit-form v-else :id="id" :label="label"></to-do-item-edit-form> -->
 </template>
 
 <script>
@@ -27,7 +39,16 @@ export default {
   data() {
     return {
       isDone: this.done,
+      isEditing: false,
     };
+  },
+  methods: {
+    deleteToDo() {
+      this.$emit('item-deleted')
+    },
+    toggleToItemEditForm() {
+      this.isEditing = true;
+    }
   },
 }
 </script>
